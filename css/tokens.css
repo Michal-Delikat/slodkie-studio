@@ -26,6 +26,7 @@
     --color-line: color-mix(in srgb, var(--black) 14%, transparent);
     --color-line-inverse: color-mix(in srgb, var(--pink) 22%, transparent);
     --color-surface-muted: color-mix(in srgb, var(--black) 5%, var(--beige));
+    --color-field: var(--white);
     --color-stripe: color-mix(in srgb, var(--black) 3%, transparent);
     --color-on-accent: var(--white);
     --color-border-light: color-mix(in srgb, var(--brown) 20%, transparent);
@@ -50,6 +51,7 @@
     /* Font sizes — fixed */
     --fs-body: 16px;
     --fs-body-large: 24px;
+    --fs-label: 14px;
 
     /* Letter spacing */
     --tracking-tight: 0.005em;   /* nagłówki */

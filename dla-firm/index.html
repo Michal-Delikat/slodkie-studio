@@ -186,23 +186,42 @@
 
             <span id="contact" aria-hidden="true"></span>
             <section id="kontakt" class="section contact" aria-labelledby="df-contact-title">
-                <div class="contact-inner">
-                    <h2 id="df-contact-title" class="contact-title">Zapytanie o wycenę</h2>
-                    <p class="contact-lead">Proszę napisać, jakie wydarzenie Państwo planują, kiedy i&nbsp;gdzie się odbędzie oraz dla ilu osób. Odpowiem z&nbsp;propozycją i&nbsp;wyceną.</p>
-                    <dl class="contact-details">
-                        <div class="contact-row">
-                            <dt class="contact-label">Telefon</dt>
-                            <dd class="contact-value"><a href="tel:+48722792459">+48 722 792 459</a></dd>
-                        </div>
-                        <div class="contact-row">
-                            <dt class="contact-label">E-mail</dt>
-                            <dd class="contact-value"><a href="mailto:slodkiestudio@gmail.com">slodkiestudio@gmail.com</a></dd>
-                        </div>
-                    </dl>
+                <div class="contact-inner contact-inner--form">
+                    <div class="contact-content">
+                        <h2 id="df-contact-title" class="contact-title">Zapytanie o wycenę</h2>
+                        <p class="contact-lead">Proszę napisać, jakie wydarzenie Państwo planują, kiedy i&nbsp;gdzie się odbędzie oraz dla ilu osób. Odpowiem z&nbsp;propozycją i&nbsp;wyceną.</p>
+                        <dl class="contact-details">
+                            <div class="contact-row">
+                                <dt class="contact-label">Telefon</dt>
+                                <dd class="contact-value"><a href="tel:+48722792459">+48 722 792 459</a></dd>
+                            </div>
+                            <div class="contact-row">
+                                <dt class="contact-label">E-mail</dt>
+                                <dd class="contact-value"><a href="mailto:slodkiestudio@gmail.com">slodkiestudio@gmail.com</a></dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <site-contact-form 
+                        class="contact-form-wrap" 
+                        date-label="termin wydarzenia (opcjonalnie)" 
+                        email-placeholder="adres@email.pl" 
+                        date-placeholder="np. 3 stycznia 2027" 
+                        message-placeholder="Rodzaj wydarzenia, miejsce, liczba osób." 
+                        note="Wysyłając formularz, przekazują Państwo dane kontaktowe, abym mogła odpowiedzieć na Państwa zapytanie. Szczegóły w"
+                    ></site-contact-form>
                 </div>
             </section>
 
         </main>
+
+        <form name="kontakt" method="POST" data-netlify="true" hidden>
+            <input type="hidden" name="form-name" value="kontakt">
+            <input type="text" name="imie">
+            <input type="email" name="email">
+            <input type="text" name="termin">
+            <textarea name="wiadomosc"></textarea>
+        </form>
+
         <site-footer></site-footer>
         <script>
             document.addEventListener('DOMContentLoaded', function () {

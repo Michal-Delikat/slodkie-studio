@@ -89,6 +89,46 @@ const siteFooterMarkup = `
     </footer>
 `;
 
+const contactFormMarkup = ({ dateLabel, emailPlaceholder, datePlaceholder, messagePlaceholder, note }) => `
+    <form class="contact-form" name="kontakt" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="kontakt">
+        <div class="form-row">
+            <div class="form-field">
+                <label class="form-label" for="contact-name">imię i nazwisko</label>
+                <input class="form-input" id="contact-name" name="imie" type="text" autocomplete="name" placeholder="np. Anna Kowalska" required>
+            </div>
+            <div class="form-field">
+                <label class="form-label" for="contact-email">adres email</label>
+                <input class="form-input" id="contact-email" name="email" type="email" autocomplete="email" placeholder="${emailPlaceholder}" required>
+            </div>
+        </div>
+        <div class="form-field">
+            <label class="form-label" for="contact-date">${dateLabel}</label>
+            <input class="form-input" id="contact-date" name="termin" type="text" placeholder="${datePlaceholder}">
+        </div>
+        <div class="form-field">
+            <label class="form-label" for="contact-message">treść wiadomości</label>
+            <textarea class="form-input form-textarea" id="contact-message" name="wiadomosc" rows="5" placeholder="${messagePlaceholder}" required></textarea>
+        </div>
+        <button class="btn btn-solid" type="submit">Wyślij wiadomość</button>
+    </form>
+    <p class="contact-form-note">${note} <a href="/polityka-prywatnosci">polityce prywatności</a>.</p>
+`;
+
+class SiteContactForm extends HTMLElement {
+    connectedCallback() {
+        if (this.hasChildNodes()) return;
+        const config = {
+            dateLabel: this.getAttribute('date-label') || 'termin uroczystości (opcjonalnie)',
+            emailPlaceholder: this.getAttribute('email-placeholder') || 'wasz@email.pl',
+            datePlaceholder: this.getAttribute('date-placeholder') || 'Jeśli już znacie, np. 3 lipca 2027',
+            messagePlaceholder: this.getAttribute('message-placeholder') || 'Napiszcie kilka słów o swojej uroczystości. Np. miejsce i liczba gości.',
+            note: this.getAttribute('note') || 'Wysyłając formularz, przekazujecie dane kontaktowe, abym mogła odpowiedzieć na Wasze zapytanie. Szczegóły w',
+        };
+        this.innerHTML = contactFormMarkup(config);
+    }
+}
+
 class SiteHeader extends HTMLElement {
     connectedCallback() {
         if (this.hasChildNodes()) return;
@@ -109,4 +149,8 @@ if (!customElements.get('site-header')) {
 
 if (!customElements.get('site-footer')) {
     customElements.define('site-footer', SiteFooter);
+}
+
+if (!customElements.get('site-contact-form')) {
+    customElements.define('site-contact-form', SiteContactForm);
 }

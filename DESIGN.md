@@ -16,3 +16,4 @@ Tokeny zdefiniowane w `css/tokens.css`.
 |---|---|
 | `--fs-body` | `16px` |
 | `--fs-body-large` | `24px` |
+| `--fs-label` | `14px` |
