@@ -358,3 +358,115 @@
         grid-template-columns: 1fr;
     }
 }
+/* Offer layout (home page only) */
+
+.offer-inner--grid {
+    display: block;
+}
+
+.offer-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.5vw, 1rem);
+}
+
+.offer-layout .offer-item--featured {
+    grid-column: 1 / -1;
+    overflow: hidden;
+}
+
+.offer-layout .offer-item-media {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+.offer-layout .offer-item-media picture,
+.offer-layout .offer-item-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.offer-layout .offer-item-media img {
+    object-fit: cover;
+    object-position: 50% 100%;
+}
+
+.offer-layout .offer-item--featured .offer-item-link {
+    padding: 0;
+}
+
+.offer-layout .offer-item--featured .offer-item-body {
+    padding: clamp(1.25rem, 2vw, 1.75rem) clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.offer-layout .offer-item--split {
+    overflow: hidden;
+}
+
+.offer-layout .offer-item--split .offer-item-link {
+    flex-direction: row;
+    align-items: stretch;
+    padding: 0;
+}
+
+.offer-layout .offer-item--split .offer-item-body {
+    flex: 1;
+    padding: clamp(1.25rem, 2vw, 1.75rem) clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.offer-layout .offer-item--split .offer-item-photo {
+    flex: 0 0 40%;
+    order: -1;
+    overflow: hidden;
+}
+
+.offer-layout .offer-item--split .offer-item-photo picture,
+.offer-layout .offer-item--split .offer-item-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.offer-layout .offer-item {
+    align-items: stretch;
+}
+
+.offer-layout .offer-item-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.offer-layout .offer-item-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.offer-layout .offer-desc {
+    margin-bottom: 1rem;
+}
+
+.offer-layout .offer-item-body .offer-more {
+    margin-top: auto;
+}
+
+@media (max-width: 899px) {
+    .offer-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .offer-layout .offer-item-media {
+        aspect-ratio: 3 / 2;
+    }
+
+    .offer-layout .offer-item--split .offer-item-link {
+        flex-direction: column;
+    }
+
+    .offer-layout .offer-item--split .offer-item-photo {
+        flex: none;
+        width: 100%;
+    }
+}

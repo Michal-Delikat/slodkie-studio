@@ -55,50 +55,59 @@
             </section>
 
             <section id="oferta" class="section offer">
-                <div class="offer-inner">
-                    <div class="offer-content">
-                        <h2 class="offer-title">Co przygotowuję</h2>
-                        <ol class="offer-list">
-                            <li class="offer-item">
-                                <a class="offer-item-link" href="/slodki-stol">
-                                    <div class="offer-item-body">
-                                        <h3 class="offer-item-title"><span class="offer-item-name">Słodkie stoły</span></h3>
-                                        <p class="offer-desc">Tartaletki, pavlove, cake popsy i monoporcje, ułożone na paterach i standach dobranych do stylu wesela i wystroju sali.</p>
-                                        <span class="offer-more"><span class="offer-more-label">Więcej</span><span class="offer-arrow" aria-hidden="true">→</span></span>
-                                    </div>
-                                </a>
-                            </li>
-                            <li class="offer-item">
-                                <a class="offer-item-link" href="/torty-weselne">
-                                    <div class="offer-item-body">
-                                        <h3 class="offer-item-title"><span class="offer-item-name">Torty weselne</span></h3>
-                                        <p class="offer-desc">Tort dopasowany do liczby gości i motywu wesela. Wygląd ustalamy na podstawie Waszych inspiracji, a smak na degustacji.</p>
-                                        <span class="offer-more"><span class="offer-more-label">Więcej</span><span class="offer-arrow" aria-hidden="true">→</span></span>
-                                    </div>
-                                </a>
-                            </li>
-                            <li class="offer-item">
-                                <!-- TODO: potwierdzić docelowy adres podstrony lub podmienić po decyzji o strukturze podstron -->
-                                <a class="offer-item-link" href="/torty-okolicznosciowe">
-                                    <div class="offer-item-body">
-                                        <h3 class="offer-item-title"><span class="offer-item-name">Chrzciny, komunie i urodziny</span></h3>
-                                        <p class="offer-desc">Torty i słodkie stoły na rodzinne uroczystości.</p>
-                                        <span class="offer-more"><span class="offer-more-label">Więcej</span><span class="offer-arrow" aria-hidden="true">→</span></span>
-                                    </div>
-                                </a>
-                            </li>
-                        </ol>
-                    </div>
-                    <div class="offer-media">
-                        <picture>
-                            <source type="image/avif"
-                                    srcset="img/offer-480.avif 480w, img/offer-800.avif 800w, img/offer-1200.avif 1200w"
-                                    sizes="(min-width: 900px) 40vw, 100vw">
-                            <source type="image/webp"
-                                    srcset="img/offer-480.webp 480w, img/offer-800.webp 800w, img/offer-1200.webp 1200w"
-                                    sizes="(min-width: 900px) 40vw, 100vw">
-                            <img src="img/offer-800.jpg" width="1200" height="790" alt="Tartaletki z jagodami i kwiaty na słodkim stole" loading="lazy" decoding="async">
-                        </picture>
+                <div class="offer-inner offer-inner--grid">
+                    <h2 class="offer-title">Co przygotowuję</h2>
+                    <div class="offer-layout">
+                        <article class="offer-item offer-item--featured">
+                            <a class="offer-item-link" href="/slodki-stol">
+                                <div class="offer-item-media">
+                                    <picture>
+                                        <source type="image/avif"
+                                                srcset="img/offer-decor-480.avif 480w, img/offer-decor-800.avif 800w, img/offer-decor-1200.avif 1200w, img/offer-decor-1920.avif 1920w"
+                                                sizes="(min-width: 1498px) 1450px, 100vw">
+                                        <source type="image/webp"
+                                                srcset="img/offer-decor-480.webp 480w, img/offer-decor-800.webp 800w, img/offer-decor-1200.webp 1200w, img/offer-decor-1920.webp 1920w"
+                                                sizes="(min-width: 1498px) 1450px, 100vw">
+                                        <img src="img/offer-decor-1200.jpg" width="1200" height="786" alt="Słodki stół z pavlovami, deserami i lodami na weselu" loading="lazy" decoding="async">
+                                    </picture>
+                                </div>
+                                <div class="offer-item-body">
+                                    <h3 class="offer-item-title"><span class="offer-item-name">Słodkie stoły</span></h3>
+                                    <p class="offer-desc">Tartaletki, pavlove, cake popsy i monoporcje, ułożone na paterach i standach dobranych do stylu wesela i wystroju sali.</p>
+                                    <span class="offer-more"><span class="offer-more-label">Zobacz słodkie stoły</span><span class="offer-arrow" aria-hidden="true">→</span></span>
+                                </div>
+                            </a>
+                        </article>
+                        <article class="offer-item offer-item--split">
+                            <a class="offer-item-link" href="/torty-weselne">
+                                <div class="offer-item-body">
+                                    <h3 class="offer-item-title"><span class="offer-item-name">Torty weselne</span></h3>
+                                    <p class="offer-desc">Tort dopasowany do liczby gości i motywu wesela. Wygląd ustalamy na podstawie Waszych inspiracji, a smak na degustacji.</p>
+                                    <span class="offer-more"><span class="offer-more-label">Zobacz torty weselne</span><span class="offer-arrow" aria-hidden="true">→</span></span>
+                                </div>
+                                <div class="offer-item-photo">
+                                    <picture>
+                                        <source type="image/avif"
+                                                srcset="img/offer-tort-480.avif 480w, img/offer-tort-800.avif 800w"
+                                                sizes="(min-width: 900px) 20vw, 100vw">
+                                        <source type="image/webp"
+                                                srcset="img/offer-tort-480.webp 480w, img/offer-tort-800.webp 800w"
+                                                sizes="(min-width: 900px) 20vw, 100vw">
+                                        <img src="img/offer-tort-800.jpg" width="800" height="1047" alt="Biały tort weselny z czerwonymi wstążkami i owocami" loading="lazy" decoding="async">
+                                    </picture>
+                                </div>
+                            </a>
+                        </article>
+                        <article class="offer-item">
+                            <!-- TODO: potwierdzić docelowy adres podstrony lub podmienić po decyzji o strukturze podstron -->
+                            <a class="offer-item-link" href="/torty-okolicznosciowe">
+                                <div class="offer-item-body">
+                                    <h3 class="offer-item-title"><span class="offer-item-name">Chrzciny, komunie, urodziny</span></h3>
+                                    <p class="offer-desc">Torty i słodkie stoły na rodzinne uroczystości.</p>
+                                    <span class="offer-more"><span class="offer-more-label">Zobacz torty okolicznościowe</span><span class="offer-arrow" aria-hidden="true">→</span></span>
+                                </div>
+                            </a>
+                        </article>
                     </div>
                 </div>
             </section>
