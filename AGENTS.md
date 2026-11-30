@@ -3,9 +3,9 @@ Statyczna strona cukierni (Słodkie Studio), HTML/CSS/JS bez frameworka, hosting
 Język treści i komunikacji: polski.
 
 # Struktura
-- HTML: index.html w katalogu głównym, podstrony w folderach (slodki-stol/, torty-weselne/, dla-firm/) jako index.html
+- HTML: index.html w katalogu głównym, podstrony w folderach (slodki-stol/, torty-weselne/, torty-okolicznosciowe/, dla-firm/) jako index.html
 - JS: index.js (menu, nagłówek), components.js (współdzielone komponenty)
-- CSS w css/: tokens.css (wszystkie tokeny: kolory, fonty, layout), styles.css (reset, przyciski i klasy współdzielone przez więcej niż jedną podstronę), plus jeden plik na stronę (index.css, slodki-stol.css, torty-weselne.css, dla-firm.css)
+- CSS w css/: tokens.css (wszystkie tokeny: kolory, fonty, layout), styles.css (reset, przyciski i klasy współdzielone przez więcej niż jedną podstronę), plus jeden plik na stronę (index.css, slodki-stol.css, torty-weselne.css, torty-okolicznosciowe.css, dla-firm.css)
 - Obrazy: source/, fonty: fonts/
 - Podgląd: `npx serve .`. Nie uruchamiaj buildu ani testów.
 

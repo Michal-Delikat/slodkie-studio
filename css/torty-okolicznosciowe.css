@@ -1,0 +1,168 @@
+/* Torty okolicznościowe — podstrona */
+
+.to-page section[id] {
+    scroll-margin-top: var(--header-height);
+}
+
+.to-page a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* Hero */
+
+.to-hero {
+    background-color: var(--color-bg);
+    padding: 0;
+    text-align: left;
+}
+
+.to-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.to-hero-content,
+.to-hero-media {
+    min-width: 0;
+}
+
+.to-hero-content {
+    padding: 2.25rem 20px 1.5rem;
+}
+
+.to-hero-title {
+    max-width: 760px;
+    margin: 0 0 clamp(1.25rem, 2.5vw, 1.75rem);
+    font-family: var(--ff-secondary);
+    font-size: var(--fs-h1);
+    font-weight: var(--fw-regular);
+    line-height: 1.03;
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-text);
+    overflow-wrap: break-word;
+}
+
+.to-hero-media {
+    width: 100%;
+    aspect-ratio: 945 / 1258;
+    overflow: hidden;
+}
+
+.to-hero-media picture,
+.to-hero-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.to-hero-media img {
+    object-fit: cover;
+    object-position: 50% 50%;
+}
+
+/* Occasions */
+
+.to-occasion-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: start;
+}
+
+.to-occasion-media,
+.to-occasion-body {
+    min-width: 0;
+}
+
+.to-mosaic {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.5rem, 1.2vw, 0.85rem);
+    min-width: 0;
+}
+
+.to-mosaic-item {
+    aspect-ratio: 4 / 5;
+    margin: 0;
+    overflow: hidden;
+    background-color: var(--color-surface-muted);
+    border: 1px solid var(--color-line);
+    border-radius: 2px;
+}
+
+.to-mosaic-item picture,
+.to-mosaic-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.to-mosaic-item img {
+    object-fit: cover;
+    object-position: 50% 50%;
+}
+
+.to-mosaic--pair .to-mosaic-item--wide {
+    position: relative;
+    grid-column: 1 / -1;
+    aspect-ratio: 8 / 5;
+}
+
+.to-occasion-body .ss-title {
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+}
+
+.to-occasion-body .ss-text {
+    margin-bottom: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 899px) {
+    .to-hero-media {
+        order: -1;
+    }
+}
+
+@media (min-width: 900px) {
+    .to-hero-inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+        align-items: center;
+        gap: clamp(2rem, 5vw, 5rem);
+        padding-left: 24px;
+    }
+
+    .to-hero-content {
+        max-width: 560px;
+        padding: clamp(2rem, 3.5vw, 3.5rem) 0;
+    }
+
+    .to-mosaic {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .to-mosaic--pair {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .to-mosaic--pair .to-mosaic-item--wide {
+        grid-column: span 2;
+        aspect-ratio: auto;
+    }
+
+    .to-mosaic--pair .to-mosaic-item--wide picture {
+        position: absolute;
+        inset: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .to-page {
+        scroll-behavior: auto;
+    }
+}
