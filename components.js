@@ -89,13 +89,13 @@ const siteFooterMarkup = `
     </footer>
 `;
 
-const contactFormMarkup = ({ dateLabel, emailPlaceholder, datePlaceholder, messagePlaceholder, note }) => `
+const contactFormMarkup = ({ nameLabel, namePlaceholder, nameAutocomplete, dateLabel, emailPlaceholder, datePlaceholder, messagePlaceholder, note }) => `
     <form class="contact-form" name="kontakt" method="POST" data-netlify="true">
         <input type="hidden" name="form-name" value="kontakt">
         <div class="form-row">
             <div class="form-field">
-                <label class="form-label" for="contact-name">imię i nazwisko</label>
-                <input class="form-input" id="contact-name" name="imie" type="text" autocomplete="name" placeholder="np. Anna Kowalska" required>
+                <label class="form-label" for="contact-name">${nameLabel}</label>
+                <input class="form-input" id="contact-name" name="imie" type="text" autocomplete="${nameAutocomplete}" placeholder="${namePlaceholder}" required>
             </div>
             <div class="form-field">
                 <label class="form-label" for="contact-email">adres email</label>
@@ -119,6 +119,9 @@ class SiteContactForm extends HTMLElement {
     connectedCallback() {
         if (this.hasChildNodes()) return;
         const config = {
+            nameLabel: this.getAttribute('name-label') || 'imię',
+            namePlaceholder: this.getAttribute('name-placeholder') || 'Np. Anna',
+            nameAutocomplete: this.getAttribute('name-autocomplete') || 'given-name',
             dateLabel: this.getAttribute('date-label') || 'termin uroczystości (opcjonalnie)',
             emailPlaceholder: this.getAttribute('email-placeholder') || 'wasz@email.pl',
             datePlaceholder: this.getAttribute('date-placeholder') || 'Jeśli już znacie, np. 3 lipca 2027',
