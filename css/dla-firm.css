@@ -10,7 +10,7 @@
     border-radius: 2px;
 }
 
-/* Hero: full-width photo on top, text below */
+/* Hero: photo above text on mobile, two columns on desktop */
 
 .df-hero {
     background-color: var(--color-bg);
@@ -18,17 +18,25 @@
     text-align: left;
 }
 
-.df-hero-content {
+.df-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
     max-width: var(--max-width);
     margin: 0 auto;
+}
+
+.df-hero-content,
+.df-hero-media {
+    min-width: 0;
+}
+
+.df-hero-content {
     padding: 2.25rem 20px 1.5rem;
 }
 
 .df-hero-media {
     width: 100%;
-    max-width: var(--max-width);
-    margin: 0 auto;
     height: clamp(280px, 50vh, 720px);
     overflow: hidden;
 }
@@ -42,7 +50,33 @@
 
 .df-hero-media img {
     object-fit: cover;
-    object-position: 50% 40%;
+    object-position: 50% 50%;
+}
+
+@media (max-width: 899px) {
+    .df-hero-media {
+        order: -1;
+    }
+}
+
+@media (min-width: 900px) {
+    .df-hero-inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+        align-items: center;
+        gap: clamp(2rem, 5vw, 5rem);
+        padding-left: 24px;
+    }
+
+    .df-hero-content {
+        max-width: 560px;
+        padding: clamp(2rem, 3.5vw, 3.5rem) 0;
+    }
+
+    .df-hero-media {
+        align-self: stretch;
+        height: auto;
+        aspect-ratio: 2119 / 3000;
+    }
 }
 
 /* Offer: homepage-style cards */
