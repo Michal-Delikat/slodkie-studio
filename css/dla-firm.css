@@ -235,7 +235,7 @@
 
 .df-realization-title {
     font-size: var(--fs-h3);
-    margin: 0 0 0.5rem;
+    margin: 1rem 0 0.35rem;
     font-family: var(--ff-secondary);
     font-weight: var(--fw-regular);
     line-height: 1.15;
@@ -244,7 +244,7 @@
 
 .df-realization-text {
     max-width: 60ch;
-    margin: 0 0 1.25rem;
+    margin: 0;
     font-family: var(--ff-primary);
     font-size: var(--fs-body);
     font-weight: var(--fw-regular);
