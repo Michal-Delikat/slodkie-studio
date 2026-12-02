@@ -1,9 +1,5 @@
 /* Torty weselne — podstrona */
 
-.tw-page section[id] {
-    scroll-margin-top: var(--header-height);
-}
-
 /* Low hero */
 
 .tw-hero {

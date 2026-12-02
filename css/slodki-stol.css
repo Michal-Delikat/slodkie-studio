@@ -1,6 +1,6 @@
 /* Słodkie stoły — styles specyficzne dla podstrony */
 
-/* Hero layout */
+/* Hero layout: photo above text on mobile, two columns on desktop */
 
 .ss-hero {
     background-color: var(--color-bg);
@@ -8,17 +8,25 @@
     text-align: left;
 }
 
-.ss-hero-content {
+.ss-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
     max-width: var(--max-width);
     margin: 0 auto;
+}
+
+.ss-hero-content,
+.ss-hero-media {
+    min-width: 0;
+}
+
+.ss-hero-content {
     padding: 2.25rem 20px 1.5rem;
 }
 
 .ss-hero-media {
     width: 100%;
-    max-width: var(--max-width);
-    margin: 0 auto;
     height: clamp(280px, 50vh, 720px);
     overflow: hidden;
 }
@@ -32,7 +40,13 @@
 
 .ss-hero-media img {
     object-fit: cover;
-    object-position: 50% 55%;
+    object-position: 50% 50%;
+}
+
+@media (max-width: 899px) {
+    .ss-hero-media {
+        order: -1;
+    }
 }
 
 /* Card text */
@@ -107,12 +121,22 @@
 }
 
 @media (min-width: 900px) {
+    .ss-hero-inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+        align-items: center;
+        gap: clamp(2rem, 5vw, 5rem);
+        padding-left: 24px;
+    }
+
     .ss-hero-content {
-        padding: clamp(2.5rem, 5vw, 4rem) 24px clamp(1.5rem, 3vw, 2.5rem);
+        max-width: 560px;
+        padding: clamp(2rem, 3.5vw, 3.5rem) 0;
     }
 
     .ss-hero-media {
-        height: clamp(360px, 60vh, 720px);
+        align-self: stretch;
+        height: auto;
+        aspect-ratio: 2108 / 3000;
     }
 }
 
